@@ -462,6 +462,115 @@ body {
 .materials-cards { margin-top: clamp(18px, 2.4vw, 30px); }
 
 /* ═══════════════════════════════════════════════════════════════════
+   FEATURE BAND  (TGC Life Events Form)
+   — same structure as the Locker Room band on the Company Resources
+     page: still image on the left, copy + actions on the right.
+═══════════════════════════════════════════════════════════════════ */
+.org-band {
+  display: flex;
+  flex-direction: row;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(0,112,185,0.16);
+  box-shadow: 0 8px 30px rgba(0,42,74,0.08), 0 1px 4px rgba(0,112,185,0.08);
+}
+.org-visual {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(220px, 34vw, 440px);
+  overflow: hidden;
+  background: linear-gradient(160deg, #0b2740 0%, #0070b9 100%);
+}
+.org-visual img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+/* Line-art fallback sitting behind the photo — shows if the image is
+   missing or the URL breaks, so the panel never looks empty */
+.org-fallback {
+  position: absolute; inset: 0;
+  z-index: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(24px, 3vw, 44px);
+}
+.org-fallback svg { width: 100%; height: auto; max-width: 260px; }
+.org-fallback svg rect, .org-fallback svg path, .org-fallback svg circle { stroke: rgba(255,255,255,0.72); }
+.org-fallback .node-fill { fill: rgba(255,255,255,0.10); }
+
+.org-body {
+  flex: 1;
+  padding: clamp(24px, 3vw, 48px);
+  display: flex; flex-direction: column; justify-content: center;
+  background: #f7fafd;
+  min-width: 0;
+}
+.org-kicker {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 12px;
+}
+.org-title {
+  font-family: var(--font-head);
+  font-size: clamp(21px, 2.5vw, 33px);
+  font-weight: 700; color: var(--blue-dark); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 14px;
+}
+.org-copy {
+  font-size: clamp(12px, 1.05vw, 14.5px); font-weight: 300; color: #5a6472;
+  line-height: 1.75; margin-bottom: 24px; max-width: 660px;
+}
+.org-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.btn-solid, .btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 24px;
+  font-family: var(--font-body);
+  font-size: clamp(11px, 1vw, 13px); font-weight: 600; letter-spacing: 0.03em;
+  border-radius: 9px; text-decoration: none; cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-solid {
+  color: #fff; background: var(--blue); border: 1.5px solid var(--blue);
+  box-shadow: 0 6px 18px rgba(0,112,185,0.28);
+}
+.btn-solid:hover { background: var(--blue-dark); border-color: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,112,185,0.34); }
+.btn-ghost {
+  color: var(--blue); background: transparent; border: 1.5px solid rgba(0,112,185,0.35);
+}
+.btn-ghost:hover { background: var(--blue-soft); border-color: var(--blue); transform: translateY(-2px); }
+.btn-solid svg, .btn-ghost svg { width: 12px; height: 12px; }
+.btn-solid svg path { stroke: #fff; }
+.btn-ghost svg path { stroke: var(--blue); }
+
+/* Meta chips — matches the Playbook broadcast tags */
+.ba-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.ba-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 12px; font-weight: 500; color: var(--ink);
+  background: var(--blue-soft);
+}
+.ba-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+/* Usage note inside a feature band — sits under the copy, above the chips */
+.org-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  background: var(--blue-ghost);
+  border-left: 3px solid var(--blue-mid);
+  font-size: clamp(11px, 0.98vw, 13px);
+  font-weight: 400;
+  color: #5a6472;
+  line-height: 1.6;
+  max-width: 660px;
+}
+.org-note svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px; }
+.org-note svg path, .org-note svg circle { stroke: var(--blue); }
+
+/* ═══════════════════════════════════════════════════════════════════
    WHY BRAND MATTERS  (centered lead + five pillars + closing bar)
 ═══════════════════════════════════════════════════════════════════ */
 /* Body copy matches .org-copy / .quick-sub scales used elsewhere */
@@ -791,6 +900,8 @@ body {
   .quick-grid,
   .quick-grid.two-up { grid-template-columns: 1fr; }
   .pitch-grid      { grid-template-columns: 1fr; }
+  .org-band        { flex-direction: column; }
+  .org-visual      { width: 100%; height: 240px; }
 }
 @media (max-width: 620px) {
   .pillar-grid     { grid-template-columns: repeat(2, 1fr); }
@@ -1131,6 +1242,73 @@ body {
          used to sit here, inside a <div class="quick-grid two-up materials-cards">.
          The .quick-* styles are still defined above if a card is ever added back. ▼ -->
 
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TGC LIFE EVENTS FORM  (feature band — photo, not video)
+     ▼ Paste your Life Events photo URL into the img src below.
+       While src is empty the line-art fallback behind it shows, so the
+       panel never renders blank. Drop the form link into the button. ▼
+════════════════════════════════════════════════════ -->
+<div class="section" id="life-events">
+  <div class="section-head">
+    <h2>
+      TGC Life Events Form
+      <svg class="head-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.7c0 5.4-7.5 10-7.5 10z" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </h2>
+    <p class="section-sub">Big news is worth sharing — weddings, new homes, new arrivals, and everything in between.</p>
+  </div>
+  <div class="divider"></div>
+
+  <div class="org-band">
+    <div class="org-visual">
+      <!-- ▼▼▼ LIFE EVENTS PHOTO — paste the image URL in src below ▼▼▼ -->
+      <img src="https://static.wixstatic.com/media/4f7dd4_1236f20dc47c4850b925e333ad9041a9~mv2.jpg"
+           alt="Garrett team members celebrating life milestones"
+           onerror="this.style.display='none';">
+
+      <!-- Line-art fallback behind the photo -->
+      <div class="org-fallback" aria-hidden="true">
+        <svg viewBox="0 0 300 200" fill="none">
+          <rect class="node-fill" x="56" y="34" width="188" height="132" rx="12" stroke-width="1.8"/>
+          <path d="M56 62h188" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="82" cy="48" r="4" stroke-width="1.8"/>
+          <circle cx="102" cy="48" r="4" stroke-width="1.8"/>
+          <path d="M150 146s-36-22-36-48a20 20 0 0 1 36-12 20 20 0 0 1 36 12c0 26-36 48-36 48z" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="org-body">
+      <div class="org-kicker">Share Your News</div>
+      <h3 class="org-title">Tell us what's new in your life</h3>
+      <p class="org-copy">Got married, bought a house, welcomed a baby, or adopted a pet? Fill out the Life Events form and let us celebrate with you. It takes a minute, and it's how the rest of the company hears your good news — in the Garrett Gazette, on our internal channels, and at team gatherings.</p>
+
+      <div class="org-note">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke-width="1.4"/><path d="M8 7.2v4M8 4.9v.1" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Please note that any information or photos shared here can be used for internal marketing purposes, like the Garrett Gazette.</span>
+      </div>
+
+      <div class="ba-meta">
+        <span class="ba-tag">Weddings &amp; engagements</span>
+        <span class="ba-tag">New homes</span>
+        <span class="ba-tag">New arrivals</span>
+        <span class="ba-tag">Pets</span>
+      </div>
+      <div class="org-actions">
+        <!-- ▼▼▼ PASTE THE LIFE EVENTS FORM LINK INTO href BELOW ▼▼▼ -->
+        <a class="btn-solid" href="https://forms.monday.com/forms/869fa4ca91e0487f59ac2dc8867e6b2f?r=use1" target="_blank" rel="noopener">
+          Submit a Life Event
+          <svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5L8 5l-2.5 2.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn-ghost" href="mailto:JGarner@TheGarrettCo.com">
+          Questions? Ask The Marketing Team
+          <svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5L8 5l-2.5 2.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
 </div>
 
 
